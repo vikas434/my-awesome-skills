@@ -1,0 +1,139 @@
+# =============================================================================
+# DENY-BY-DEFAULT GITIGNORE ("GITIGNORE EVERYTHING")
+# =============================================================================
+# Everything in this repository is ignored by default.
+# Only explicitly allowlisted paths and safe skill file types are tracked,
+# and sensitive filename patterns are force-re-ignored at the bottom.
+
+# 1. Ignore EVERYTHING by default
+*
+
+# 2. Allow directory traversal ONLY so explicit allowlist rules below can match
+!*/
+
+# 3. Allowlist root repository documentation & guardrail configuration
+!.gitignore
+!.gitleaks.toml
+!README.md
+!SECURITY.md
+!LICENSE
+!Makefile
+
+# 4. Allowlist security hooks, guardrail scripts, and CI workflows
+!.githooks/**
+!scripts/guardrails.sh
+!scripts/install-hooks.sh
+!.github/workflows/*.yml
+!.github/workflows/*.yaml
+
+# 5. Allowlist safe skill files under skills/ ONLY
+!skills/.gitkeep
+!skills/**/*.md
+!skills/**/*.txt
+!skills/**/*.json
+!skills/**/*.yaml
+!skills/**/*.yml
+!skills/**/*.toml
+!skills/**/*.sh
+!skills/**/*.py
+!skills/**/*.js
+!skills/**/*.mjs
+!skills/**/*.ts
+
+# =============================================================================
+# 6. HARD RE-IGNORE RULES (LAST MATCH WINS — NEVER TRACK THESE EVEN IN skills/)
+# =============================================================================
+
+# Hidden files & agent/IDE local state directories (except root .gitignore/.gitleaks/.githooks/.github and skills/.gitkeep)
+.*
+!.gitignore
+!.gitleaks.toml
+!.githooks/
+!.github/
+!skills/.gitkeep
+**/.DS_Store
+**/.claude/
+**/.gemini/
+**/.agents/
+**/.cursor/
+**/.vscode/
+**/.idea/
+
+# Dependency, build, cache, and scratch directories
+**/node_modules/
+**/__pycache__/
+**/.venv/
+**/venv/
+**/dist/
+**/build/
+**/tmp/
+**/temp/
+**/scratch/
+**/private/
+**/personal/
+**/local/
+**/drafts/
+**/notes/
+**/logs/
+**/backups/
+
+# Environment, secrets, keys, certificates, credentials, tokens, auth, PII
+**/.env
+**/.env.*
+**/*.env
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.crt
+**/*.cer
+**/*.der
+**/*.kdbx
+**/*.jks
+**/*.keystore
+**/id_rsa*
+**/id_dsa*
+**/id_ecdsa*
+**/id_ed25519*
+**/*secret*
+**/*secrets*
+**/*credential*
+**/*credentials*
+**/*password*
+**/*passwd*
+**/*apikey*
+**/*api_key*
+**/*api-key*
+**/*token*
+**/*private*
+**/*personal*
+**/*pii*
+**/*confidential*
+**/*internal*
+**/*cookie*
+**/*session*
+**/*oauth*
+**/* netrc*
+**/.netrc
+**/.npmrc
+**/.pypirc
+
+# Data dumps, databases, archives, media, and personal documents
+**/*.db
+**/*.sqlite*
+**/*.csv
+**/*.tsv
+**/*.xlsx
+**/*.xls
+**/*.parquet
+**/*.pdf
+**/*.doc*
+**/*.zip
+**/*.tar*
+**/*.gz
+**/*.7z
+**/*.bak
+**/*.orig
+**/*.log
+**/*.har
+**/*.pcap

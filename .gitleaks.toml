@@ -1,0 +1,83 @@
+title = "My Awesome Skills - Hard Secret & Zero-PII Gitleaks Configuration"
+
+[extend]
+# Inherit all 150+ built-in Gitleaks secret, API key, token, and private-key detectors
+useDefault = true
+
+# =============================================================================
+# CUSTOM ZERO-PII & LOCAL ENVIRONMENT RULES
+# =============================================================================
+
+[[rules]]
+id = "pii-local-home-path-unix"
+description = "Local Unix/macOS home directory path (/Users/<user> or /home/<user>)"
+regex = '''/(Users|home)/[A-Za-z0-9][A-Za-z0-9._-]{1,63}(/|["'\s]|$)'''
+tags = ["pii", "path", "filesystem"]
+
+[[rules]]
+id = "pii-local-home-path-windows"
+description = "Local Windows user directory path (C:\\Users\\<user>)"
+regex = '''[A-Za-z]:\\Users\\[A-Za-z0-9][A-Za-z0-9._-]{1,63}(\\|["'\s]|$)'''
+tags = ["pii", "path", "filesystem"]
+
+[[rules]]
+id = "pii-email-address"
+description = "Real email address (only @example.com and @users.noreply.github.com placeholders allowed)"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24}'''
+tags = ["pii", "email"]
+  [[rules.allowlists]]
+  description = "Allow RFC 2606 example domains and GitHub privacy noreply addresses"
+  regexTarget = "match"
+  regexes = [
+    '''(?i)@(example\.(com|org|net)|test\.com|localhost\.localdomain|users\.noreply\.github\.com)$'''
+  ]
+
+[[rules]]
+id = "pii-phone-number"
+description = "Phone number in international or standard national format"
+regex = '''(?:\+[1-9][0-9]{0,2}[\s.-]?)?(?:\([0-9]{3}\)[\s.-]?|[0-9]{3}[\s.-])[0-9]{3}[\s.-][0-9]{4}\b|\+91[\s.-]?[6-9][0-9]{9}\b'''
+tags = ["pii", "phone"]
+  [[rules.allowlists]]
+  description = "Allow obvious dummy 555 numbers"
+  regexTarget = "match"
+  regexes = [
+    '''555[\s.-]?01[0-9]{2}'''
+  ]
+
+[[rules]]
+id = "pii-us-ssn"
+description = "US Social Security Number pattern"
+regex = '''\b[0-8][0-9]{2}-[0-9]{2}-[0-9]{4}\b'''
+tags = ["pii", "id"]
+  [[rules.allowlists]]
+  description = "Ignore invalid 000/666 prefixes and dummy zeros"
+  regexTarget = "match"
+  regexes = [
+    '''^(000|666)-''',
+    '''-00-''',
+    '''-0000$'''
+  ]
+
+[[rules]]
+id = "pii-india-pan"
+description = "Indian PAN tax identifier pattern"
+regex = '''\b[A-Z]{5}[0-9]{4}[A-Z]\b'''
+tags = ["pii", "id"]
+
+[[rules]]
+id = "pii-private-lan-ip"
+description = "Private LAN IPv4 address (192.168.x.x, 10.x.x.x, 172.16-31.x.x)"
+regex = '''\b(?:192\.168\.[0-9]{1,3}\.[0-9]{1,3}|10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|172\.(?:1[6-9]|2[0-9]|3[0-1])\.[0-9]{1,3}\.[0-9]{1,3})\b'''
+tags = ["pii", "network"]
+
+[[rules]]
+id = "secret-bearer-or-authorization-header"
+description = "Hardcoded Authorization Bearer/Basic token"
+regex = '''(?i)authorization\s*[:=]\s*["']?(?:bearer|basic)\s+[A-Za-z0-9._~+/=-]{16,}'''
+tags = ["secret", "auth"]
+  [[rules.allowlists]]
+  description = "Allow explicit placeholder tokens"
+  regexTarget = "match"
+  regexes = [
+    '''(?i)(YOUR_|EXAMPLE_|PLACEHOLDER|REDACTED|<TOKEN>|xxx+)'''
+  ]
