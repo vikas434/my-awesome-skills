@@ -1,36 +1,55 @@
 # My Awesome Skills
 
-A curated collection of reusable AI agent skills.
+A curated collection of reusable AI agent skills for learning, engineering, productivity, and technical content creation—built to work across Claude Code, Antigravity / Gemini, Codex, and Cursor.
 
-## Repository Structure
+## Skills Catalog & Folder Mapping
+
+All skills live under [`skills/<category>/<skill-name>/`](./skills/README.md):
 
 ```text
-.
-├── .github/workflows/   # Automated CI secret & PII scanning
-├── .githooks/           # Mandatory local pre-commit, commit-msg, and pre-push hooks
-├── scripts/             # Security guardrail verification & hook installer
-├── skills/              # Reusable agent skills (<skill-name>/SKILL.md)
-├── .gitignore           # Deny-by-default allowlist configuration
-├── .gitleaks.toml       # Secret & PII leak detection rules
-└── SECURITY.md          # Privacy & zero-PII guardrail documentation
+skills/
+├── learning/        # Stateful teaching workspaces, concept mastery & reverse-engineering
+│   └── teach/       # /teach — Multi-session interactive learning workspace
+├── engineering/     # Architecture, deep modules, TDD, debugging, reviews & evals
+├── productivity/    # Design grilling, context handoffs, research & knowledge workflows
+├── content/         # Technical writing, diagrams, slides & video/episode production
+└── in-progress/     # Experimental / draft skills under active iteration
 ```
 
-## Setup (Mandatory Before Committing)
+### Available Skills
 
-Install and activate the local security hooks immediately after cloning:
+#### [Learning](./skills/learning/README.md)
+- **[`teach`](./skills/learning/teach/SKILL.md)** *(user-invoked: `/teach`)* — Turn the current directory into a stateful multi-session teaching workspace (`MISSION.md`, `RESOURCES.md`, `./lessons/*.html`, `./reference/*.html`, `./learning-records/*.md`) grounded in retrieval practice and the learner's zone of proximal development.
+
+## Installation
+
+### Via `skills.sh` CLI
 
 ```bash
-./scripts/install-hooks.sh
+# Install a specific skill (e.g., teach)
+npx skills add vikas434/my-awesome-skills --skill teach
+
+# Or browse and select skills interactively
+npx skills add vikas434/my-awesome-skills
 ```
 
-Run the full secret & PII audit manually at any time:
+### Manual Symlink / Copy
 
-```bash
-./scripts/guardrails.sh --all
-```
+Copy or symlink any `skills/<category>/<skill-name>` folder into your agent's skill directory:
+- **Antigravity / Gemini**: `~/.gemini/config/skills/<skill-name>`
+- **Claude Code**: `~/.claude/skills/<skill-name>`
+- **Codex / Universal `.agents`**: `~/.agents/skills/<skill-name>`
 
-## Adding a Skill
+## Contributing & Security Guardrails
 
-1. Create a folder under `skills/<skill-name>/` with a `SKILL.md` file.
-2. Only allowlisted text/code formats inside `skills/` are tracked (`.gitignore` denies everything else by default).
-3. Never include real emails, usernames, local home paths, IPs, tokens, or personal data—use generic placeholders such as `<YOUR_API_KEY>`, `/path/to/project`, or `user@example.com`.
+This repository enforces strict, deny-by-default `.gitignore` rules, Gitleaks secret scanning, and dynamic zero-PII hooks (see [SECURITY.md](./SECURITY.md)).
+
+1. Activate hooks immediately after cloning:
+   ```bash
+   ./scripts/install-hooks.sh
+   ```
+2. Place new skills in the matching category under `skills/<category>/<skill-name>/SKILL.md` (see [skills/README.md](./skills/README.md)).
+3. Run the full secret & zero-PII audit before committing:
+   ```bash
+   ./scripts/guardrails.sh --all
+   ```
