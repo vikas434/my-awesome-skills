@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Skills"
+  short_description: "Wire up AGENTS.md pointers and issue tracker for repo skills"
+policy:
+  allow_implicit_invocation: false

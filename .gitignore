@@ -26,7 +26,8 @@
 !.github/workflows/*.yml
 !.github/workflows/*.yaml
 
-# 5. Allowlist safe skill files under skills/ ONLY
+# 5. Allowlist human playbooks under playbooks/ and safe skill files under skills/
+!playbooks/**/*.md
 !skills/.gitkeep
 !skills/**/*.md
 !skills/**/*.txt

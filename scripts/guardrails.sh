@@ -92,6 +92,7 @@ check_file_paths() {
       .gitignore|.gitleaks.toml|README.md|SECURITY.md|LICENSE|Makefile|\
       .githooks/*|scripts/guardrails.sh|scripts/install-hooks.sh|\
       .github/workflows/*.yml|.github/workflows/*.yaml|\
+      playbooks/*.md|playbooks/**/*.md|\
       skills/.gitkeep|skills/*)
         ;;
       *)
